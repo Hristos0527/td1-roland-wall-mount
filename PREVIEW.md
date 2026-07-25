@@ -1,53 +1,41 @@
-# Roland TD-1 fal konzol — előnézet (mockup + 3D)
+# Roland TD-1 fal konzol — előnézet
 
-## Hol nézed mobilon? (nyilvános link — nem 404)
+## Hol nézed mobilon?
 
-### Fő előnézet (képek beágyazva)
+### Fotoreal 3D render + mockup (ezt nézd)
 
 https://github.com/Hristos0527/td1-roland-wall-mount/blob/main/PREVIEW.md
 
-**GitHub app:** Repo → `PREVIEW.md` → görgess le a képekhez.
+**Közvetlen képek (nyilvános):**
 
-### Csak a mockup képek (közvetlen)
+| | Link |
+|---|------|
+| **Teljes dob 3D mockup** | https://github.com/Hristos0527/td1-roland-wall-mount/blob/main/preview/18_photoreal_full_kit_3d.png |
+| **Konzol a falon** | https://github.com/Hristos0527/td1-roland-wall-mount/blob/main/preview/15_photoreal_bracket_wall.png |
+| **3 nyomtatott alkatrész** | https://github.com/Hristos0527/td1-roland-wall-mount/blob/main/preview/16_photoreal_parts_hero.png |
+| **Egy darabos bracket** | https://github.com/Hristos0527/td1-roland-wall-mount/blob/main/preview/17_photoreal_one_piece.png |
 
-| Kép | Link |
-|-----|------|
-| Teljes dob oldalnézet | https://github.com/Hristos0527/td1-roland-wall-mount/blob/main/preview/00_mockup_hero_side.png |
-| Szoba felülnézet | https://github.com/Hristos0527/td1-roland-wall-mount/blob/main/preview/13_full_kit_mockup_room.png |
-| Felhajtva | https://github.com/Hristos0527/td1-roland-wall-mount/blob/main/preview/14_full_kit_mockup_folded.png |
-
-### Repo gyökér (összes fájl)
-
-https://github.com/Hristos0527/td1-roland-wall-mount
+Repo: https://github.com/Hristos0527/td1-roland-wall-mount
 
 ---
 
-> A korábbi `private-hristos-personal` link **404**-et ad, ha nincs jogosultság a private repóhoz. Ez a **nyilvános** repo ugyanazt tartalmazza.
+## Fotoreal 3D render (Blender Cycles, STL-ből)
+
+### Teljes dob mockup — TD-1K elrendezés
+![3D teljes dob mockup](preview/18_photoreal_full_kit_3d.png)
+
+### Konzol falra szerelve (nyomtatott alkatrészek)
+![3D konzol fal](preview/15_photoreal_bracket_wall.png)
+
+### 3 nyomtatandó STL darab
+![3D alkatrészek](preview/16_photoreal_parts_hero.png)
+
+### Egy darabos változat (255 mm)
+![3D egy darab](preview/17_photoreal_one_piece.png)
 
 ---
 
-## TELJES MOCKUP — dob + fal konzol
-
-### Oldalnézet (játék) — fő kép
-![Teljes mockup oldalnézet](preview/00_mockup_hero_side.png)
-
-### Felülnézet (szoba + dob)
-![Teljes mockup szoba](preview/13_full_kit_mockup_room.png)
-
-### Felhajtva (dob a fal mellett)
-![Mockup felhajtva](preview/14_full_kit_mockup_folded.png)
-
----
-
-## 3D render (nyomtatott konzol STL)
-
-![3D összeszerelve](preview/05_stl_render_assembly.png)
-
-![STL darabok](preview/08_stl_parts_grid.png)
-
----
-
-## Modell (K / KV / DMK)
+## Modell összehasonlítás (K / KV / DMK)
 
 ![Összehasonlítás](preview/12_model_comparison.png)
 
@@ -57,17 +45,23 @@ https://github.com/Hristos0527/td1-roland-wall-mount
 | TD-1KV | ![KV](preview/10_model_td1kv.png) |
 | TD-1DMK | ![DMK](preview/11_model_td1dmk.png) |
 
-[Teljes táblázat: MODELS.md](MODELS.md)
+[Táblázat: MODELS.md](MODELS.md)
 
 ---
 
-## Működés (technikai rajzok)
+## Technikai rajzok (2D — nem fotoreal)
+
+<details>
+<summary>2D sémák (kattints)</summary>
 
 ![Játék](preview/01_side_playing.png)
-![Felhajtva](preview/02_side_folded.png)
 ![Felülnézet](preview/03_top_view.png)
-![Nyomtató 30×30](preview/04_print_layout.png)
+![Nyomtató](preview/04_print_layout.png)
+
+</details>
 
 ---
 
 Összeszerelés: [README.md](README.md)
+
+Újrarenderelés: `blender --background --python scripts/blender_photoreal_render.py -- --stl-dir stl --out-dir preview`
