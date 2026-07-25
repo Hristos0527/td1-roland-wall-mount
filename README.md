@@ -1,6 +1,6 @@
 # Roland TD-1 — falra szerelhető horizontális konzol
 
-> **Előnézet (képek mobilon):** nyisd meg a [PREVIEW.md](PREVIEW.md) fájlt — **ne** az `preview/index.html`-t (GitHub nem futtatja).
+> **Előnézet:** [PREVIEW.md](PREVIEW.md) — csak PNG képek (SVG nincs).
 
 3D nyomtatható **felhajtható fal konzol** a Roland TD-1 (TD-1K) dobfelszereléshez.
 

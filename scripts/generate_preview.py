@@ -508,6 +508,7 @@ def fig_model_comparison():
 
 
 def write_html():
+    """PNG-only gallery (no SVG). Prefer PREVIEW.md on GitHub."""
     html = """<!DOCTYPE html>
 <html lang="hu">
 <head>
@@ -522,51 +523,36 @@ def write_html():
     .card { background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
     .card h2 { font-size: 1rem; margin: 0 0 10px; color: #1e40af; }
     img { width: 100%; height: auto; border-radius: 8px; display: block; }
-    svg { width: 100%; height: auto; }
     .legend { font-size: 0.8rem; color: #6b7280; margin-top: 8px; }
   </style>
 </head>
 <body>
   <h1>Roland TD-1 fal konzol</h1>
-  <p>Horizontális csövek közvetlenül a falról — nincs álló középső gerinc. 30×30 cm nyomtatóra optimalizálva.</p>
+  <p>Csak PNG előnézetek. GitHubon: PREVIEW.md</p>
 
   <div class="card">
-    <h2>Játék pozíció (oldalnézet)</h2>
-    <img src="01_side_playing.png" alt="Oldalnézet játék pozíció">
-    <p class="legend">A cső a falból kifordulva tartja a padokat.</p>
+    <h2>3D fotoreal — teljes dob mockup</h2>
+    <img src="18_photoreal_full_kit_3d.png" alt="Teljes dob 3D">
   </div>
 
   <div class="card">
-    <h2>Felhajtva (oldalnézet)</h2>
-    <img src="02_side_folded.png" alt="Oldalnézet felhajtva">
-    <p class="legend">Csukópánttal a fal mellé fordítod — kevesebb hely.</p>
+    <h2>3D fotoreal — konzol a falon</h2>
+    <img src="15_photoreal_bracket_wall.png" alt="Konzol fal">
   </div>
 
   <div class="card">
-    <h2>Felülnézet</h2>
-    <img src="03_top_view.png" alt="Felülnézet">
+    <h2>3D fotoreal — nyomtatott alkatrészek</h2>
+    <img src="16_photoreal_parts_hero.png" alt="Alkatrészek">
   </div>
 
   <div class="card">
-    <h2>Nyomtatási elrendezés (300×300 mm)</h2>
-    <img src="04_print_layout.png" alt="Nyomtatási layout">
+    <h2>Mockup oldalnézet</h2>
+    <img src="00_mockup_hero_side.png" alt="Mockup oldal">
   </div>
 
   <div class="card">
-    <h2>Gyors SVG összefoglaló</h2>
-    <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
-      <rect x="0" y="0" width="400" height="220" fill="#f9fafb"/>
-      <rect x="8" y="40" width="14" height="140" fill="#d1d5db" stroke="#6b7280"/>
-      <text x="15" y="30" text-anchor="middle" font-size="11" fill="#374151">FAL</text>
-      <rect x="22" y="95" width="70" height="8" fill="#3b82f6"/>
-      <rect x="92" y="88" width="90" height="22" fill="#60a5fa" stroke="#1d4ed8"/>
-      <rect x="198" y="93" width="120" height="14" fill="#e5e7eb" stroke="#4b5563"/>
-      <circle cx="198" cy="100" r="10" fill="white" stroke="#1e40af"/>
-      <text x="200" y="185" text-anchor="middle" font-size="12" fill="#059669">→ kifordul a szobába (játék)</text>
-      <text x="200" y="205" text-anchor="middle" font-size="11" fill="#6b7280">Felhajtva: kar + cső felfelé, a fal mellett</text>
-      <path d="M 85 100 Q 75 60 85 30" fill="none" stroke="#f59e0b" stroke-width="3"/>
-      <text x="62" y="65" font-size="10" fill="#b45309">csukó</text>
-    </svg>
+    <h2>Mockup felülnézet</h2>
+    <img src="13_full_kit_mockup_room.png" alt="Mockup szoba">
   </div>
 </body>
 </html>
