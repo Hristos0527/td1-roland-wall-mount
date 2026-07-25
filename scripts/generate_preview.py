@@ -87,6 +87,160 @@ def draw_throne(ax, x, y):
     ax.text(x, y - 22, "szék", ha="center", fontsize=7, color="#475569")
 
 
+def draw_wall_arm(ax, hinge_x, hinge_y, arm_len, angle_deg, label=""):
+    """Foldable wall arm: 0° = into room, 90° = up along wall."""
+    rad = math.radians(angle_deg)
+    ex = hinge_x + arm_len * math.cos(rad)
+    ey = hinge_y + arm_len * math.sin(rad)
+    ax.plot([hinge_x, ex], [hinge_y, ey], color="#2563eb", lw=10, solid_capstyle="round", zorder=3)
+    ax.add_patch(Circle((hinge_x, hinge_y), 7, facecolor="#f59e0b", edgecolor="#b45309", lw=2, zorder=4))
+    ax.text(hinge_x - 12, hinge_y, "csukó", fontsize=7, color="#b45309", rotation=90, va="center")
+    # pipe clamp block at arm end
+    px, py = ex, ey
+    ax.add_patch(Rectangle((px - 4, py - 10), 8, 20, facecolor="#60a5fa", edgecolor="#1d4ed8", lw=1.2, zorder=3))
+    if label:
+        ax.text(px + 14, py, label, fontsize=8, color="#1e40af", va="center")
+    return ex, ey
+
+
+def draw_cross_rod(ax, x0, y0, x1, y1, label=""):
+    ax.plot([x0, x1], [y0, y1], color="#4b5563", lw=6, solid_capstyle="round", zorder=2)
+    if label:
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        ax.text(mx, my + 14, label, ha="center", fontsize=8, color="#374151", fontweight="bold")
+
+
+def draw_guest_bed(ax, x, y, w=120, h=35, label="vendégágy", color="#a78bfa"):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=4",
+                                facecolor=color, edgecolor="#6d28d9", lw=2, alpha=0.85))
+    ax.text(x + w / 2, y + h / 2, label, ha="center", va="center", fontsize=9, color="#4c1d95", fontweight="bold")
+
+
+def fig_use_case_playing():
+    """Two wall arms hold cross rods — NO center spine, NO feet."""
+    fig, ax = plt.subplots(figsize=(12, 7), dpi=150)
+    ax.set_xlim(-40, 360)
+    ax.set_ylim(-30, 150)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.set_title(
+        "JÁTÉK — két fali kar tartja a keresztirányú rudakat (nincs középső láb)",
+        fontsize=13, fontweight="bold", pad=12,
+    )
+
+    draw_wall(ax, height=145)
+    draw_floor(ax, 0, -35, 350)
+    ax.text(-28, 75, "FAL", fontsize=10, color="#374151", rotation=90)
+
+    # Upper arm + cymbal cross rod
+    hx, hy = 8, 105
+    ex, ey = draw_wall_arm(ax, hx, hy, 55, 0, "felső kar")
+    draw_cross_rod(ax, ex, ey, 280, ey + 15, "keresztirányú rúd — cintányér")
+    draw_cymbal(ax, 240, ey + 22, 14, "crash")
+    draw_cymbal(ax, 270, ey + 12, 12, "ride")
+
+    # Lower arm + snare/tom rod
+    hx2, hy2 = 8, 58
+    ex2, ey2 = draw_wall_arm(ax, hx2, hy2, 50, 0, "alsó kar")
+    draw_cross_rod(ax, ex2, ey2, 250, ey2, "keresztirányú rúd — snare / tom")
+    draw_drum_pad(ax, 200, ey2 - 8, 20, 14, "snare")
+    draw_drum_pad(ax, 230, ey2 - 5, 14, 12, "tom")
+
+    # REMOVED center spine
+    ax.plot([120, 120], [20, 95], color="#dc2626", lw=2, linestyle="--")
+    ax.text(125, 60, "Pipe C + láb\nKIVEVE", fontsize=9, color="#dc2626", fontweight="bold")
+
+    draw_pedal(ax, 140, 8, "kick / HH pedál")
+    ax.text(140, -18, "pedálok a földön (kick pad)", ha="center", fontsize=8, color="#6b7280")
+
+    # Guest bed stored folded against wall (low)
+    draw_guest_bed(ax, 25, 5, 90, 22, "vendégágy\n(összecsukva)", color="#c4b5fd")
+
+    ax.add_patch(FancyBboxPatch((10, 125), 320, 18, boxstyle="round", facecolor="#ecfdf5", edgecolor="#059669", lw=1.5))
+    ax.text(165, 134, "Nincs álló gerinc a szoba közepén — a fal melletti sáv szabad", ha="center", fontsize=9, color="#047857")
+
+    fig.tight_layout()
+    fig.savefig(OUT / "20_use_case_playing.png", bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
+def fig_use_case_stowed_guest_bed():
+    """Folded arms — floor clear, guest bed pulled out."""
+    fig, ax = plt.subplots(figsize=(12, 7), dpi=150)
+    ax.set_xlim(-40, 360)
+    ax.set_ylim(-30, 150)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.set_title(
+        "ÖSSZECSUKVA — fali karok felhajtva, vendégágy kihúzható alá / a szabad helyre",
+        fontsize=13, fontweight="bold", pad=12,
+    )
+
+    draw_wall(ax, height=145)
+    draw_floor(ax, 0, -35, 350)
+
+    # Arms folded UP along wall (90°)
+    draw_wall_arm(ax, 8, 40, 55, 90, "")
+    draw_wall_arm(ax, 8, 75, 50, 90, "")
+
+    # Cross rods along wall (folded with arms)
+    ax.plot([12, 12], [35, 130], color="#4b5563", lw=6)
+    ax.text(22, 100, "rudak a\nfal mellett", fontsize=8, color="#4b5563")
+
+    # Guest bed PULLED OUT into room
+    draw_guest_bed(ax, 80, 8, 200, 32, "vendégágy kihúzva")
+    ax.annotate("", xy=(180, 45), xytext=(50, 45), arrowprops=dict(arrowstyle="->", color="#7c3aed", lw=2.5))
+    ax.text(115, 52, "kihúzás", ha="center", fontsize=9, color="#7c3aed", fontweight="bold")
+
+    ax.add_patch(FancyBboxPatch((55, 5), 250, 38, fill=False, edgecolor="#7c3aed", lw=2, linestyle=":"))
+    ax.text(170, -12, "teljes padló szabad — nincs állvány láb", ha="center", fontsize=10, color="#6d28d9", fontweight="bold")
+
+    ax.add_patch(FancyBboxPatch((10, 125), 330, 18, boxstyle="round", facecolor="#fef3c7", edgecolor="#d97706", lw=1.5))
+    ax.text(170, 134, "Cél: dobolás után felhajtod → vendégágy befér", ha="center", fontsize=9, color="#92400e")
+
+    fig.tight_layout()
+    fig.savefig(OUT / "21_use_case_stowed_guest_bed.png", bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
+def fig_use_case_wall_arms_diagram():
+    """Technical: what you print and mount (2× bracket)."""
+    fig, ax = plt.subplots(figsize=(10, 8), dpi=150)
+    ax.set_xlim(-30, 200)
+    ax.set_ylim(-20, 180)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.set_title("Mit szerelsz a falra (2× nyomtatott konzol)", fontsize=13, fontweight="bold", pad=12)
+
+    draw_wall(ax, height=170)
+    ax.text(-22, 90, "FAL", fontsize=11, rotation=90, color="#374151")
+
+    # Upper bracket set
+    y1 = 110
+    draw_plate_side(ax, 0, y1 - 3)
+    draw_hinge_symbol(ax, PLATE_W, y1)
+    ax.plot([PLATE_W, PLATE_W + 70], [y1, y1], color="#2563eb", lw=8)
+    ax.plot([PLATE_W + 70, 170], [y1, y1 + 8], color="#4b5563", lw=5)
+    ax.text(120, y1 + 22, "felső keresztirányú rúd", ha="center", fontsize=8, color="#374151")
+
+    # Lower bracket set
+    y2 = 55
+    draw_plate_side(ax, 0, y2 - 3)
+    draw_hinge_symbol(ax, PLATE_W, y2)
+    ax.plot([PLATE_W, PLATE_W + 65], [y2, y2], color="#2563eb", lw=8)
+    ax.plot([PLATE_W + 65, 160], [y2, y2], color="#4b5563", lw=5)
+    ax.text(115, y2 + 18, "alsó keresztirányú rúd", ha="center", fontsize=8, color="#374151")
+
+    ax.plot([90, 90], [30, 140], color="#dc2626", lw=2, linestyle="--")
+    ax.text(95, 85, "Pipe C\nNINCS", fontsize=10, color="#dc2626", fontweight="bold")
+
+    ax.text(100, 10, "× 2 nyomtatott konzol (felső + alsó rúd)\n+ fém csukópánt gerendába", ha="center", fontsize=9, color="#047857")
+
+    fig.tight_layout()
+    fig.savefig(OUT / "22_use_case_wall_arms_diagram.png", bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
 def fig_full_kit_mockup_side():
     """TD-1K-style full kit side elevation mockup with wall bracket."""
     fig, ax = plt.subplots(figsize=(12, 7), dpi=150)
@@ -561,6 +715,9 @@ def write_html():
 
 
 if __name__ == "__main__":
+    fig_use_case_playing()
+    fig_use_case_stowed_guest_bed()
+    fig_use_case_wall_arms_diagram()
     fig_full_kit_mockup_side()
     fig_full_kit_mockup_room()
     fig_full_kit_mockup_folded()
