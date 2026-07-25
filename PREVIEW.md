@@ -1,25 +1,28 @@
 # Roland TD-1 fal konzol — előnézet (mockup + 3D)
 
-## Hol nézed mobilon?
+## Hol nézed mobilon? (nyilvános link — nem 404)
 
-### 1. Legjobb — ez a fájl (képek beágyazva)
+### Fő előnézet (képek beágyazva)
 
-**GitHub app vagy böngészőben nyisd meg:**
+https://github.com/Hristos0527/td1-roland-wall-mount/blob/main/PREVIEW.md
 
-https://github.com/Hristos0527/private-hristos-personal/blob/cursor/td1-wall-mount-b0e2/td1-wall-mount/PREVIEW.md
+**GitHub app:** Repo → `PREVIEW.md` → görgess le a képekhez.
 
-Görgess le — a **TELJES MOCKUP** képek legfelül vannak.
+### Csak a mockup képek (közvetlen)
 
-### 2. Pull Request (#11)
+| Kép | Link |
+|-----|------|
+| Teljes dob oldalnézet | https://github.com/Hristos0527/td1-roland-wall-mount/blob/main/preview/00_mockup_hero_side.png |
+| Szoba felülnézet | https://github.com/Hristos0527/td1-roland-wall-mount/blob/main/preview/13_full_kit_mockup_room.png |
+| Felhajtva | https://github.com/Hristos0527/td1-roland-wall-mount/blob/main/preview/14_full_kit_mockup_folded.png |
 
-https://github.com/Hristos0527/private-hristos-personal/pull/11
+### Repo gyökér (összes fájl)
 
-A PR leírásában is vannak képek (görgess le).
+https://github.com/Hristos0527/td1-roland-wall-mount
 
-### 3. Ne nyisd meg
+---
 
-- `preview/index.html` — GitHub **nem futtatja** (csak nyers HTML)
-- Nyers PNG fájl link — mobilon jobb a **PREVIEW.md**
+> A korábbi `private-hristos-personal` link **404**-et ad, ha nincs jogosultság a private repóhoz. Ez a **nyilvános** repo ugyanazt tartalmazza.
 
 ---
 
