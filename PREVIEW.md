@@ -33,4 +33,18 @@ Nyomtass **két** konzolt: egy a **felső** keresztirányú rúdhoz, egy az **al
 
 ![Konzol a falon](preview/15_photoreal_bracket_wall.png)
 
+---
+
+## Mockup generálás (OpenAI DALL-E)
+
+A `20`–`22` képek AI mockupok. Újragenerálás:
+
+```bash
+export OPENAI_API_KEY=sk-...   # GluX team secret → personal Cloud Environment
+python3 scripts/generate_openai_mockups.py --quality hd
+```
+
+`OPENAI_API_KEY` dokumentáció: `linx-presentation-site` → `docs/TEAM_SECRETS.md`.  
+Personal agent környezet: [Cloud Environment](https://cursor.com/dashboard/cloud-agents/environments/e/7e21c823-4e0d-48a2-a1b6-1094da13c477).
+
 Összeszerelés: [README.md](README.md)
