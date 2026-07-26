@@ -26,6 +26,14 @@ GYÁRI:  Pipe A—B  + Pipe C álló gerinc + lábak a földön
 
 30×30 cm asztal: befér (255 mm max).
 
+## Elegoo Centauri Carbon (TD-1KV)
+
+Előkészített 3MF és G-code a **2× konzol + 2× alsó bilincsfél** készlethez:
+
+- [print/elegoo-centauri-carbon/td1kv/README.md](print/elegoo-centauri-carbon/td1kv/README.md)
+- Nyisd meg: `td1kv_complete_kit.3mf` az ElegooSlicerben
+- Újragenerálás: `./scripts/export-elegoo-td1kv.sh`
+
 ## Fém (nem nyomtatott)
 
 - 2× erős csukópánt (~100 mm) + csavar **fa gerendába**
