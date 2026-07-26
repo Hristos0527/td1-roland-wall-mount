@@ -1,0 +1,12 @@
+{
+	"type": "process",
+	"name": "0.20mm Standard (TD-1 bracket) @Elegoo CC 0.4",
+	"inherits": "0.20mm Standard @Elegoo CC 0.4 nozzle",
+	"from": "user",
+	"instantiation": "true",
+	"wall_loops": "4",
+	"sparse_infill_density": "20%",
+	"compatible_printers": [
+		"Elegoo Centauri Carbon 0.4 nozzle"
+	]
+}
